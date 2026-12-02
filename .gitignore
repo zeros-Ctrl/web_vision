@@ -1,0 +1,75 @@
+# ============================================================================
+# Web Vision - Root Git Ignore Configuration
+# Security Redline: NEVER commit real .env files, database files, or user uploads
+# ============================================================================
+
+# 1. Environment Variables & Secrets (Strictly Ignored)
+.env
+.env.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+backend/.env
+backend/.env.local
+backend/.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Explicitly preserve desensitized example templates
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+!**/.env.example
+
+# 2. Frontend Dependencies & Build Artifacts
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# 3. Backend Python Bytecode, Virtual Envs, Databases & Logs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log
+
+# 4. Controlled Runtime Data & Storage Directories (Keep .gitkeep Only)
+backend/data/*
+!backend/data/.gitkeep
+
+backend/storage/avatars/*
+!backend/storage/avatars/.gitkeep
+
+backend/storage/covers/*
+!backend/storage/covers/.gitkeep
+
+backend/storage/resources/*
+!backend/storage/resources/.gitkeep
+
+backend/storage/temp_crawl/*
+!backend/storage/temp_crawl/.gitkeep
+
+# 5. OS & Editor Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
